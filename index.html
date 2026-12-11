@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>Текстовая игра</title>
+    <style>
+      body { font-family: Georgia, serif; max-width: 600px; margin: 40px auto; padding: 0 15px; }
+      #story { margin-bottom: 20px; line-height: 1.6; }
+      button { display: block; width: 100%; padding: 12px; margin-bottom: 8px; text-align: left; background: #f0f0f0; border: 1px solid #ccc; cursor: pointer; }
+      button:hover { background: #e0e0e0; }
+    </style>
+    <style>
+  body { 
+    font-family: Georgia, serif; 
+    max-width: 600px; 
+    margin: 40px auto; 
+    padding: 0 15px;
+    background: linear-gradient(180deg, #1b262c 0%, #0f4c75 100%);
+    color: #bbe1fa;
+    min-height: 100vh;
+  }
+  /* Остальные стили для #story и button остаются ниже */
+</style>
+
+  </head>
+  <body>
+    <h1>Путь в лесу</h1>
+    <div id="story"></div>
+    <div id="choices"></div>
+
+    <script>
+      const rooms = {
+        start: {
+          text: "Ты стоишь на развилке. Слева тропа уходит в густой туман, справа слышен шум воды.",
+          choices: [
+            { label: "Пойти налево", next: "fog" },
+            { label: "Пойти направо", next: "river" }
+          ]
+        },
+        fog: {
+          text: "Туман становится густым. Ты почти ничего не видишь. Впереди слышны шаги.",
+          choices: [
+            { label: "Бежать назад", next: "start" },
+            { label: "Идти вперёд", next: "danger" }
+          ]
+        },
+        river: {
+          text: "У реки ты видишь лодку. Она выглядит старой, но целой.",
+          choices: [
+            { label: "Сесть в лодку", next: "boat" },
+            { label: "Осмотреть берег", next: "shore" }
+          ]
+        },
+        danger: {
+          text: "Из тумана выходит фигура. Ты едва успеваешь развернуться и убежать.",
+          choices: [{ label: "Вернуться к развилке", next: "start" }]
+        },
+        boat: {
+          text: "Лодка медленно плывёт по течению. Ты видишь впереди огни деревни.",
+          choices: [{ label: "Продолжить путь", next: "victory" }]
+        },
+        shore: {
+          text: "На берегу ты находишь старую карту. На ней отмечен тайный проход.",
+          choices: [{ label: "Взять карту и вернуться", next: "start" }]
+        },
+        victory: {
+          text: "Ты добрался до деревни. Конец приключения!",
+          choices: []
+        }
+      };
+
+      const storyEl = document.getElementById('story');
+      const choicesEl = document.getElementById('choices');
+      let currentRoom = 'start';
+
+      function render() {
+        const room = rooms[currentRoom];
+        storyEl.textContent = room.text;
+        choicesEl.innerHTML = '';
+        room.choices.forEach(choice => {
+          const btn = document.createElement('button');
+          btn.textContent = choice.label;
+          btn.onclick = () => {
+            currentRoom = choice.next;
+            render();
+          };
+          choicesEl.appendChild(btn);
+        });
+      }
+
+      render();
+    </script>
+  </body>
+</html>
