@@ -1,0 +1,40 @@
+  body { 
+        font-family: Georgia, serif; 
+        max-width: 600px; 
+        margin: 40px auto; 
+        padding: 0 15px;
+        background: linear-gradient(180deg, #1b262c 0%, #0f4c75 100%);
+        color: #bbe1fa;
+        min-height: 100vh;
+      }
+            h1 {
+        text-align: center;
+      }
+
+      #story { 
+        margin-bottom: 20px; 
+        line-height: 1.6; 
+        font-size: 18px;
+      }
+      button { 
+        display: block; 
+        width: 50%; 
+        padding: 14px 22px; 
+        margin-bottom: 10px; 
+        text-align: left; 
+        background-color: #facc15; 
+        color: #243a58;
+        font-family: inherit;
+        font-size: 16px;
+        font-weight: bold;
+        border: 2px solid #eab308; 
+        border-radius: 25px; 
+        cursor: pointer; 
+        transition: background-color 0.2s, transform 0.1s;
+      }
+      button:hover { 
+        background-color: #eab308; 
+      }
+      button:active {
+        transform: scale(0.98);
+      }
